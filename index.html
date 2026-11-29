@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeniorConnect Helper</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    background-color: #f4f8fb;
+    margin: 0;
+    padding: 0;
+    color: #1a1a1a;
+  }
+  header {
+    background-color: #0b5394;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+  }
+  .container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+  }
+  .card {
+    background: white;
+    border: 2px solid #0b5394;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  }
+  button {
+    background-color: #0b5394;
+    color: white;
+    font-size: 24px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+  }
+  button:hover {
+    background-color: #073763;
+  }
+  .back-btn {
+    background-color: #999;
+    width: auto;
+    padding: 10px 20px;
+    font-size: 18px;
+  }
+  .step {
+    background-color: #eaf2fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-size: 20px;
+  }
+  .speak-btn {
+    background-color: #38761d;
+    font-size: 18px;
+    width: auto;
+    padding: 10px 20px;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>🖥️ SeniorConnect Helper</header>
+
+<div class="container" id="home">
+  <div class="card">
+    <h2>👋 Welcome! What would you like help with today?</h2>
+    <button onclick="showSection('mygov')">🏛️ Using myGov Website</button>
+    <button onclick="showSection('video')">📹 Video Calling Family</button>
+    <button onclick="showSection('email')">✉️ Sending an Email</button>
+    <button onclick="showSection('phone')">📱 Using Your Smartphone</button>
+    <button onclick="showSection('scam')">🛑 Spotting Online Scams</button>
+  </div>
+</div>
+
+<!-- myGov Section -->
+<div class="container hidden" id="mygov">
+  <button class="back-btn" onclick="showSection('home')">⬅️ Back to Home</button>
+  <div class="card">
+    <h2>🏛️ How to Use myGov</h2>
+    <button class="speak-btn" onclick="speak('mygovText')">🔊 Read Aloud</button>
+    <div id="mygovText">
+      <div class="step">1️⃣ Open your internet browser (like Chrome or Safari).</div>
+      <div class="step">2️⃣ Type <b>my.gov.au</b> into the address bar at the top.</div>
+      <div class="step">3️⃣ Click the blue <b>"Sign In"</b> button.</div>
+      <div class="step">4️⃣ Enter your username and password. If you forgot them, click "Forgot username/password."</div>
+      <div class="step">5️⃣ You may need a code sent to your phone — enter it when asked.</div>
+      <div class="step">6️⃣ Once signed in, you'll see your dashboard with Medicare, Centrelink, and Tax options.</div>
+      <div class="step">✅ Tip: Never share your myGov password with anyone, even if they say they're from the government.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Video Call Section -->
+<div class="container hidden" id="video">
+  <button class="back-btn" onclick="showSection('home')">⬅️ Back to Home</button>
+  <div class="card">
+    <h2>📹 Video Calling Family (Zoom/FaceTime)</h2>
+    <button class="speak-btn" onclick="speak('videoText')">🔊 Read Aloud</button>
+    <div id="videoText">
+      <div class="step">1️⃣ Make sure you have the app installed (FaceTime is already on iPhones/iPads).</div>
+      <div class="step">2️⃣ Open the app and find your family member's name in your contacts.</div>
+      <div class="step">3️⃣ Tap the video camera icon next to their name.</div>
+      <div class="step">4️⃣ Wait for them to answer — you'll see their face appear!</div>
+      <div class="step">5️⃣ To end the call, tap the red button.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Email Section -->
+<div class="container hidden" id="email">
+  <button class="back-btn" onclick="showSection('home')">⬅️ Back to Home</button>
+  <div class="card">
+    <h2>✉️ Sending an Email</h2>
+    <button class="speak-btn" onclick="speak('emailText')">🔊 Read Aloud</button>
+    <div id="emailText">
+      <div class="step">1️⃣ Open your email app (like Gmail or Outlook).</div>
+      <div class="step">2️⃣ Click or tap the <b>"Compose"</b> or <b>"New Email"</b> button — often a pencil icon ✏️.</div>
+      <div class="step">3️⃣ In the "To" box, type the person's email address.</div>
+      <div class="step">4️⃣ Add a subject (what the email is about).</div>
+      <div class="step">5️⃣ Write your message in the big box below.</div>
+      <div class="step">6️⃣ Click <b>"Send"</b> ✅</div>
+    </div>
+  </div>
+</div>
+
+<!-- Phone Section -->
+<div class="container hidden" id="phone">
+  <button class="back-btn" onclick="showSection('home')">⬅️ Back to Home</button>
+  <div class="card">
+    <h2>📱 Basic Smartphone Help</h2>
+    <button class="speak-btn" onclick="speak('phoneText')">🔊 Read Aloud</button>
+    <div id="phoneText">
+      <div class="step">1️⃣ To make text bigger: Go to <b>Settings → Display → Font Size</b>.</div>
+      <div class="step">2️⃣ To call someone: Open the <b>Phone app</b> (green icon), tap their name, then tap the call button.</div>
+      <div class="step">3️⃣ To take a photo: Open the <b>Camera app</b> and tap the round button.</div>
+      <div class="step">4️⃣ To connect to WiFi: Go to <b>Settings → WiFi</b> and select your home network.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Scam Section -->
+<div class="container hidden" id="scam">
+  <button class="back-btn" onclick="showSection('home')">⬅️ Back to Home</button>
+  <div class="card">
+    <h2>🛑 Spotting Online Scams</h2>
+    <button class="speak-btn" onclick="speak('scamText')">🔊 Read Aloud</button>
+    <div id="scamText">
+      <div class="step">⚠️ Real banks and government agencies will <b>NEVER</b> ask for your password by email or phone.</div>
+      <div class="step">⚠️ Be suspicious of messages that create urgency, like "Your account will be closed in 24 hours!"</div>
+      <div class="step">⚠️ Don't click links from unknown senders — type the website address yourself instead.</div>
+      <div class="step">✅ If unsure, call a trusted family member or the organization directly using a number from their official website.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.container').forEach(sec => sec.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    window.scrollTo(0,0);
+  }
+
+  function speak(elementId) {
+    const text = document.getElementById(elementId).innerText;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
+  }
+</script>
+
+</body>
+</html>
